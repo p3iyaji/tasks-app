@@ -1,0 +1,14 @@
+# GitLab CI pipeline (optional; GitHub Actions lives in .github/workflows/ci.yml)
+stages:
+  - test
+
+phpunit:
+  stage: test
+  image: php:8.4-cli
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq git unzip libsqlite3-dev
+    - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+    - composer install --no-interaction --prefer-dist --optimize-autoloader
+  script:
+    - php artisan test
+    - vendor/bin/pint --test
